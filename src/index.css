@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@import "@fontsource/jetbrains-mono/500.css";
+
+
+/* =========================================================
+   PORTFOLIO THEME
+   ========================================================= */
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Main text */
+  --color-brand-950: #0f172a;
+  --color-brand-900: #172033;
+  --color-brand-800: #1e293b;
+
+  /* Primary blue */
+  --color-primary-700: #1d4ed8;
+  --color-primary-600: #2563eb;
+  --color-primary-500: #3b82f6;
+  --color-primary-100: #dbeafe;
+  --color-primary-50: #eff6ff;
+
+  /* Secondary accent */
+  --color-cyber-500: #14b8a6;
+}
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  overflow-x: hidden;
+
+  background: #f8fafc;
+  color: #0f172a;
+
+  font-family: "Inter", sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+
+/* =========================================================
+   PAGE TRANSITION
+   ========================================================= */
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: pageEnter 0.35s ease-out both;
+}
+
+
+/* =========================================================
+   HERO DECORATION
+   ========================================================= */
+
+.hero-pattern {
+  background-image:
+    radial-gradient(circle at 75% 35%, rgba(37, 99, 235, 0.08) 0, rgba(37, 99, 235, 0.08) 2px, transparent 2px),
+    radial-gradient(circle at 85% 50%, rgba(37, 99, 235, 0.05) 0, rgba(37, 99, 235, 0.05) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+.hero-blob {
+  background:
+    radial-gradient(
+      circle,
+      rgba(219, 234, 254, 0.9) 0%,
+      rgba(239, 246, 255, 0.75) 45%,
+      rgba(255, 255, 255, 0) 72%
+    );
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .page-transition {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* =========================================================
+   CERTIFICATE CAROUSEL TRANSITIONS
+   ========================================================= */
+
+@keyframes certificateNext {
+  from {
+    opacity: 0;
+    transform: translateX(36px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes certificatePrevious {
+  from {
+    opacity: 0;
+    transform: translateX(-36px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.certificate-next {
+  animation: certificateNext 0.45s ease-out both;
+}
+
+.certificate-previous {
+  animation: certificatePrevious 0.45s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .certificate-next,
+  .certificate-previous {
+    animation: none;
+  }
+}
