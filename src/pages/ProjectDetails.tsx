@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router";
 import {
   ArrowLeft,
   ExternalLink,
+  FileText,
   Maximize2,
 } from "lucide-react";
 
@@ -127,7 +128,7 @@ export default function ProjectDetails() {
 
               <img
                 src={activeImage}
-                alt={`${project.title} screenshot`}
+                alt={project.galleryCaptions?.[activeImage] ?? `${project.title} screenshot`}
                 className="w-full object-contain"
               />
 
@@ -146,6 +147,12 @@ export default function ProjectDetails() {
 
 
             {/* Gallery Thumbnails */}
+            {project.galleryCaptions?.[activeImage] && (
+              <p className="mt-3 text-sm font-medium text-slate-600">
+                {project.galleryCaptions[activeImage]}
+              </p>
+            )}
+
             {galleryImages.length > 1 && (
               <div className="mt-8">
 
@@ -181,7 +188,7 @@ export default function ProjectDetails() {
                         onClick={() =>
                           setSelectedImage(image)
                         }
-                        aria-label={`View screenshot ${index + 1}`}
+                        aria-label={project.galleryCaptions?.[image] ?? `View screenshot ${index + 1}`}
                         className={`overflow-hidden rounded-lg border-2 bg-slate-100 transition duration-300 ${
                           active
                             ? "border-primary-600 shadow-md"
@@ -190,7 +197,7 @@ export default function ProjectDetails() {
                       >
                         <img
                           src={image}
-                          alt={`${project.title} screenshot ${index + 1}`}
+                          alt={project.galleryCaptions?.[image] ?? `${project.title} screenshot ${index + 1}`}
                           className="aspect-video w-full object-cover"
                         />
                       </button>
@@ -228,6 +235,27 @@ export default function ProjectDetails() {
           </p>
         </section>
 
+
+        {project.results && project.results.length > 0 && (
+          <section className="mt-16">
+            <p className="font-mono text-sm font-semibold uppercase tracking-wider text-primary-600">
+              Results
+            </p>
+            <h2 className="mt-3 text-2xl font-bold text-slate-900">Assessment Results</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {project.results.map((result) => (
+                <div key={result.label} className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                  <p className="text-3xl font-bold tracking-tight text-primary-700">{result.value}</p>
+                  <p className="mt-2 font-semibold text-slate-900">{result.label}</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">{result.detail}</p>
+                </div>
+              ))}
+            </div>
+            {project.resultsNote && (
+              <p className="mt-4 max-w-4xl text-sm leading-6 text-slate-600">{project.resultsNote}</p>
+            )}
+          </section>
+        )}
 
         {/* =====================================================
             FEATURES
@@ -295,7 +323,7 @@ export default function ProjectDetails() {
             PROJECT LINKS
         ====================================================== */}
 
-        {(project.github || project.demo) && (
+        {(project.github || project.demo || project.resources?.length) && (
           <section className="mt-16">
 
             <p className="font-mono text-sm font-semibold uppercase tracking-wider text-primary-600">
@@ -307,7 +335,7 @@ export default function ProjectDetails() {
             </h2>
 
             <p className="mt-3 max-w-2xl text-slate-600">
-              Explore the deployed application or review the source code.
+              Explore the project repository, available documentation, or deployed application.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-4">
@@ -337,6 +365,14 @@ export default function ProjectDetails() {
                   GitHub Repository
                 </a>
               )}
+
+              {project.resources?.map((resource) => (
+                <a key={resource.url} href={resource.url} target="_blank" rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-700 transition hover:border-primary-600 hover:text-primary-700">
+                  <FileText size={19} />
+                  {resource.label}
+                </a>
+              ))}
 
             </div>
 

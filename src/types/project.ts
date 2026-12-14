@@ -13,6 +13,10 @@ export interface Project {
   image?: string;
 
   gallery?: string[];
+  galleryCaptions?: Record<string, string>;
+  results?: { value: string; label: string; detail: string }[];
+  resultsNote?: string;
+  resources?: { label: string; url: string }[];
   
   github?: string;
   demo?: string;

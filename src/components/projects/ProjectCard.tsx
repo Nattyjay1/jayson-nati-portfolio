@@ -1,11 +1,6 @@
-import {
-  ArrowUpRight,
-} from "lucide-react";
 
-import {
-  FaGithub,
-} from "react-icons/fa";
-
+import { ArrowUpRight } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import { Link } from "react-router";
 
 import type { Project } from "../../types/project";
@@ -56,28 +51,32 @@ export default function ProjectCard({
 
       <div className="p-5">
 
-        <div className="flex items-start justify-between gap-4">
+        {/* ===================================================
+            PROJECT TITLE AND STATUS
+        =================================================== */}
 
-          <div>
+        <div className="flex items-start justify-between gap-3">
 
-            <h3 className="text-lg font-bold text-slate-900">
-              {project.title}
-            </h3>
+          <h3 className="min-w-0 text-lg font-bold text-slate-900">
+            {project.title}
+          </h3>
 
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              {project.shortDescription}
-            </p>
-
-          </div>
-
-          {/* Status */}
           {project.status === "In Development" && (
-            <span className="shrink-0 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-700">
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-700">
               In Development
             </span>
           )}
 
         </div>
+
+
+        {/* ===================================================
+            PROJECT SHORT DESCRIPTION
+        =================================================== */}
+
+        <p className="mt-2 w-full text-sm leading-6 text-slate-600">
+          {project.shortDescription}
+        </p>
 
 
         {/* ===================================================
@@ -118,6 +117,7 @@ export default function ProjectCard({
 
           <div className="flex items-center gap-3">
 
+            {/* GitHub Repository */}
             {project.github && (
               <a
                 href={project.github}
@@ -131,6 +131,7 @@ export default function ProjectCard({
               </a>
             )}
 
+            {/* Live Demo */}
             {project.demo && (
               <a
                 href={project.demo}
