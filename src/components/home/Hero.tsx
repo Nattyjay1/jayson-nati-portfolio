@@ -15,7 +15,7 @@ import { siteConfig } from "../../data/site";
 
 export default function Hero() {
   return (
-    <section className="hero-pattern relative overflow-hidden bg-white">
+    <section className="hero-pattern bg-tech-grid-light relative overflow-hidden bg-white">
 
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 pt-10 lg:grid-cols-2 lg:px-8 lg:pt-12">
 

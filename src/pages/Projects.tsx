@@ -26,7 +26,7 @@ export default function Projects() {
     );
 
   return (
-    <section className="min-h-screen bg-slate-50 py-20">
+    <section className="bg-tech-grid-light min-h-screen bg-slate-50 py-20">
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 

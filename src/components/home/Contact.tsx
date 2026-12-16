@@ -11,7 +11,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="bg-brand-950 py-20"
+      className="bg-tech-grid-dark bg-brand-950 py-20"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 

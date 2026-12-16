@@ -9,26 +9,45 @@
 
 
 /* =========================================================
-   PORTFOLIO THEME
+   COCOA & CHARCOAL THEME
    ========================================================= */
 
 @theme {
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  /* Main text */
-  --color-brand-950: #0f172a;
-  --color-brand-900: #172033;
-  --color-brand-800: #1e293b;
+  /* Cocoa & Charcoal — shared brand and accent colors */
+  --color-brand-950: #242220;
+  --color-brand-900: #352d28;
+  --color-brand-800: #49352b;
 
-  /* Primary blue */
-  --color-primary-700: #1d4ed8;
-  --color-primary-600: #2563eb;
-  --color-primary-500: #3b82f6;
-  --color-primary-100: #dbeafe;
-  --color-primary-50: #eff6ff;
+  --color-primary-50: #f5eee7;
+  --color-primary-100: #eaddd1;
+  --color-primary-200: #dac5b2;
+  --color-primary-300: #c9b7a6;
+  --color-primary-400: #bca18a;
+  --color-primary-500: #9d795d;
+  --color-primary-600: #806047;
+  --color-primary-700: #654a36;
+  --color-primary-800: #49352b;
+  --color-primary-900: #352820;
+  --color-primary-950: #242220;
 
-  /* Secondary accent */
+  /* Warm neutral equivalents for existing slate utilities.
+     All component markup and responsive layout stay intact. */
+  --color-slate-50: #f4f1ed;
+  --color-slate-100: #ebe5df;
+  --color-slate-200: #e0d7ce;
+  --color-slate-300: #c9b7a6;
+  --color-slate-400: #a89b90;
+  --color-slate-500: #75675e;
+  --color-slate-600: #60554e;
+  --color-slate-700: #493d36;
+  --color-slate-800: #352d28;
+  --color-slate-900: #242220;
+  --color-slate-950: #1c1917;
+
+  /* Semantic colors (amber, green, red) retain Tailwind defaults. */
   --color-cyber-500: #14b8a6;
 }
 
@@ -49,8 +68,8 @@ body {
 
   overflow-x: hidden;
 
-  background: #f8fafc;
-  color: #0f172a;
+  background: #f4f1ed;
+  color: #242220;
 
   font-family: "Inter", sans-serif;
 
@@ -67,7 +86,7 @@ body {
 }
 
 ::selection {
-  background: #2563eb;
+  background: #806047;
   color: #ffffff;
 }
 
@@ -82,7 +101,7 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #806047;
   outline-offset: 3px;
 }
 
@@ -117,19 +136,13 @@ img {
    HERO DECORATION
    ========================================================= */
 
-.hero-pattern {
-  background-image:
-    radial-gradient(circle at 75% 35%, rgba(37, 99, 235, 0.08) 0, rgba(37, 99, 235, 0.08) 2px, transparent 2px),
-    radial-gradient(circle at 85% 50%, rgba(37, 99, 235, 0.05) 0, rgba(37, 99, 235, 0.05) 2px, transparent 2px);
-  background-size: 24px 24px;
-}
 
 .hero-blob {
   background:
     radial-gradient(
       circle,
-      rgba(219, 234, 254, 0.9) 0%,
-      rgba(239, 246, 255, 0.75) 45%,
+      rgba(218, 197, 178, 0.86) 0%,
+      rgba(244, 241, 237, 0.8) 45%,
       rgba(255, 255, 255, 0) 72%
     );
 }
@@ -199,5 +212,129 @@ img {
   .certificate-next,
   .certificate-previous {
     animation: none;
+  }
+}
+
+/* =========================================================
+   COCOA & CHARCOAL — COMPONENT FINISHES
+   Scoped rules preserve gallery images and all functionality.
+   ========================================================= */
+
+/* Keep the original geometric logo and recolor it visually only. */
+header img[src="/images/logo/jayson-logo.png"] {
+  filter: grayscale(1) sepia(1) saturate(1.1) hue-rotate(345deg);
+}
+
+/* Warm surfaces and subtle shadows, without changing layout. */
+header.sticky {
+  background-color: rgba(250, 247, 243, 0.96);
+  border-bottom-color: #e0d7ce;
+}
+
+
+/* Keep dark areas readable independently of the light neutral scale. */
+.bg-brand-950 .text-slate-500,
+.bg-brand-950 .text-slate-400 {
+  color: #c9b7a6;
+}
+
+.bg-brand-950 .text-slate-300 {
+  color: #e0d7ce;
+}
+
+.bg-brand-950 .text-primary-400 {
+  color: #d5b99e;
+}
+
+.bg-brand-950 .border-slate-800,
+.bg-brand-950 .border-slate-700 {
+  border-color: #69574b;
+}
+
+footer.bg-brand-950 {
+  border-top-color: #49352b;
+}
+
+.bg-brand-950 a:hover,
+.bg-brand-950 button:hover {
+  border-color: #bca18a;
+}
+
+.bg-brand-950 a:focus-visible,
+.bg-brand-950 button:focus-visible {
+  outline-color: #d5b99e;
+}
+
+/* Muted labels on light surfaces still have readable contrast. */
+main .text-slate-400 {
+  color: #75675e;
+}
+main .bg-brand-950 .text-slate-400 {
+  color: #c9b7a6;
+}
+
+/* Preserve the card sizes and three-column grid; change only depth. */
+article.group.rounded-xl {
+  box-shadow: 0 2px 10px rgb(73 53 43 / 0.055);
+}
+article.group.rounded-xl:hover {
+  box-shadow: 0 12px 28px rgb(73 53 43 / 0.12);
+}
+
+/* No filters on profile photos, project evidence or certificates. */
+
+
+/* =========================================================
+   COCOA & CHARCOAL — TECHNICAL GRID
+   Section backgrounds only; no overlays or layout changes.
+   ========================================================= */
+
+.bg-tech-grid-light {
+  --grid-line: rgb(128 96 71 / 0.10);
+  --grid-major: rgb(128 96 71 / 0.09);
+  background-color: #f4f1ed;
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+  background-position: center top;
+  background-repeat: repeat;
+}
+
+/* Slightly lighter hero base; existing photo and decorations are retained. */
+.hero-pattern.bg-tech-grid-light {
+  background-color: #faf7f3;
+}
+
+.bg-tech-grid-dark {
+  --grid-line: rgb(201 183 166 / 0.075);
+  --grid-major: rgb(201 183 166 / 0.10);
+  background-color: #242220;
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+  background-position: center top;
+  background-repeat: repeat;
+}
+
+/* The existing contact-link panels stay solid, with no visible grid inside. */
+#contact.bg-tech-grid-dark .space-y-4 > a {
+  background-color: #242220;
+}
+
+#contact.bg-tech-grid-dark .space-y-4 > a:hover {
+  background-color: #352d28;
+}
+
+/* Keep the grid proportional on smaller displays. */
+@media (max-width: 767px) {
+  .bg-tech-grid-light,
+  .bg-tech-grid-dark {
+    background-size: 112px 112px, 112px 112px, 28px 28px, 28px 28px;
   }
 }

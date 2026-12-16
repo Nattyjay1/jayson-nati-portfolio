@@ -17,5 +17,5 @@ export const siteConfig = {
 
   linkedin: "https://www.linkedin.com/in/natijay08",
 
-  resume: "/resume/Nati, Jayson_Resume.pdf",
+  resume: "/resume/Jayson Nati_Resume.pdf",
 };

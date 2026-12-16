@@ -9,7 +9,7 @@ export default function Footer() {
         </p>
 
         <p>
-          Built with React, TypeScript & Tailwind CSS
+          Design. Develop. Secure
         </p>
 
       </div>
